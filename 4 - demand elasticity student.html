@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Economics — Elasticity Short Answer Worksheets</title>
+<style>
+  :root{ --ink:#1a1a1a; --line:#333; --muted:#666; --accent:#0b5cad; --ok:#1a7f37; --bad:#cf222e; }
+  *{box-sizing:border-box;}
+  body{ font-family:"Segoe UI", Arial, sans-serif; color:var(--ink); margin:0; padding:0 20px 30px; line-height:1.4; background:#fff; }
+
+  /* Sticky Progress Bar (v2 layout) */
+  #progresswrap{ position:sticky; top:0; z-index:30; width:100%; background:#f8fafc; border-bottom:1px solid #cbd5e1; padding:6px 14px; box-shadow:0 2px 5px rgba(0,0,0,0.08); display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; margin:0 0 46px; }
+  .prog-track{ flex:1; max-width:340px; height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden; }
+  .prog-fill{ height:100%; width:0%; background:var(--accent); transition:width 0.2s ease; }
+  #prog-text{ font-weight:600; color:var(--accent); white-space:nowrap; }
+  .shared-warn{ font-size:11px; color:var(--muted); }
+
+  /* Fixed Toolbar below progress bar (v2 layout) */
+  .toolbar{ position:fixed; top:44px; right:14px; z-index:25; background:#fff; padding:4px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.14); display:flex; flex-wrap:wrap; gap:5px; border:1px solid #d0d7de; }
+  .toolbar button{ font-size:11.5px; padding:5px 9px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:4px; cursor:pointer; font-weight:500; }
+  .toolbar button:hover{ background:var(--accent); color:#fff; }
+  .toolbar button.danger{ border-color:#cf222e; color:#cf222e; }
+  .toolbar button.danger:hover{ background:#cf222e; color:#fff; }
+
+  .sheet{ width:100%; max-width:190mm; margin:0 auto 36px; padding:8mm 10mm; border:1px solid #ddd; border-radius:6px; background:#fff; }
+  h1{font-size:18px;margin:0 0 4px;color:var(--accent);} h2{font-size:15px;margin:0 0 2px;} h3{font-size:13px;margin:10px 0 4px;}
+  .subtitle{font-size:11px;color:var(--muted);margin:0 0 6px;}
+  .namebar{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);border-bottom:1px solid #eee;padding-bottom:5px;margin-bottom:8px;}
+  .namebar label{flex:1;min-width:130px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #bbb;padding-bottom:2px;}
+  .namebar input{border:none;outline:none;font:inherit;color:var(--ink);width:100%;background:transparent;}
+  .instructions{font-size:11px;background:#f0f6fc;border-left:3px solid var(--accent);padding:5px 7px;margin:0 0 8px;border-radius:3px;}
+  .scenario{margin:4px 0 4px;font-size:12px;} .scenario strong{color:var(--accent);}
+  .labels{font-size:11px;color:#333;margin:0 0 4px;} .labels em{color:var(--muted);font-style:normal;}
+
+  /* Interactive Widgets */
+  .task-box{ margin-bottom:10px; }
+  textarea.ans-input{ width:100%; min-height:68px; font:12px/1.45 "Segoe UI", Arial, sans-serif; padding:6px 8px; border:1px solid #bbb; border-radius:4px; resize:vertical; color:var(--ink); background:#fff; }
+  textarea.ans-input:focus, input.num-input:focus, select.tbl-select:focus{ outline:2px solid rgba(11,92,173,0.25); border-color:var(--accent); }
+  .task-controls{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; }
+  .btn-group{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+  .mini-btn{ font-size:11px; padding:3px 8px; border:1px solid #8c959f; background:#f6f8fa; color:#24292f; border-radius:4px; cursor:pointer; }
+  .mini-btn:hover{ background:#eef2f6; border-color:var(--accent); color:var(--accent); }
+
+  /* Confidence 1-5 */
+  .conf-wrap{ display:inline-flex; align-items:center; gap:3px; font-size:10.5px; color:var(--muted); }
+  .conf-btn{ width:20px; height:20px; padding:0; font-size:10.5px; border:1px solid #ccc; background:#fff; color:#444; border-radius:3px; cursor:pointer; }
+  .conf-btn.active{ background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }
+
+  /* Key terms & feedback */
+  .chips{ display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; font-size:11px; }
+  .chip-ok{ background:#dafbe1; color:#116329; border:1px solid #4ac26b; padding:1px 6px; border-radius:10px; }
+  .chip-miss{ background:#ffebe9; color:#82071e; border:1px solid #ff8182; padding:1px 6px; border-radius:10px; }
+  .term-summary{ font-size:11px; font-weight:600; color:var(--muted); margin-left:4px; align-self:center; }
+
+  /* Tables & Calculations */
+  table.match{width:100%;border-collapse:collapse;margin:4px 0 6px;font-size:11.5px;}
+  table.match th, table.match td{border:1px solid #ccc;padding:5px 6px;text-align:left;vertical-align:top;}
+  table.match th{background:#f0f6fc;}
+  .calc-row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px; }
+  input.num-input{ width:95px; padding:4px 6px; font-size:12px; border:1px solid #bbb; border-radius:4px; }
+  select.tbl-select{ padding:4px 6px; font-size:11.5px; border:1px solid #bbb; border-radius:4px; background:#fff; max-width:100%; }
+  .cell-ok{ background:#dafbe1 !important; border-color:#2da44e !important; color:#116329; }
+  .cell-bad{ background:#ffebe9 !important; border-color:#cf222e !important; color:#82071e; }
+  .calc-fb{ font-size:11px; font-weight:600; }
+  .fb-ok{ color:var(--ok); } .fb-bad{ color:var(--bad); }
+
+  /* Diagram Engine v4 */
+  .diagwrap{ border:1.5px solid var(--line); border-radius:4px; background:#fff; padding:6px; margin:4px 0 6px; }
+  .diagtools{ display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-bottom:5px; padding-bottom:5px; border-bottom:1px solid #e5e7eb; }
+  .diagtools button{ font-size:11px; padding:3px 7px; border:1px solid #bbb; background:#f8fafc; color:#222; border-radius:4px; cursor:pointer; }
+  .diagtools button.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .diagtools button.diag-done{ background:#1a7f37; color:#fff; border-color:#1a7f37; }
+  .diagtools button.diag-cancel{ background:#cf222e; color:#fff; border-color:#cf222e; }
+  .diagsvg{ width:100%; height:220px; display:block; touch-action:none; cursor:crosshair; background:#fff; border:1px solid #e2e8f0; }
+  .diagfallback{ margin-top:5px; font-size:11px; color:var(--muted); }
+  .diagfallback input{ width:100%; margin-top:2px; padding:4px 6px; font-size:11.5px; border:1px solid #ccc; border-radius:4px; }
+
+  #toast{ position:fixed; bottom:16px; right:16px; z-index:40; background:#1e293b; color:#fff; padding:9px 14px; border-radius:6px; font-size:12px; max-width:340px; box-shadow:0 4px 12px rgba(0,0,0,0.2); display:none; }
+
+  @page{ size:A4 portrait; margin:10mm 10mm; }
+  @media print{
+    body{ padding:0; margin:0; font-size:10.5pt; line-height:1.3; }
+    #progresswrap, .toolbar, .task-controls, .chips, .diagtools, .diagfallback, .calc-fb, #toast, .shared-warn{ display:none !important; }
+    .sheet{ width:100%; max-width:none; margin:0; padding:0; border:none; border-radius:0; break-inside:avoid; page-break-inside:avoid; }
+    .sheet + .sheet{ break-before:page; page-break-before:always; }
+    h1,h2,h3{ break-after:avoid; page-break-after:avoid; }
+    .instructions{ background:#fff !important; border-left:3px solid #000; }
+    table{ break-inside:avoid; page-break-inside:avoid; }
+    textarea.ans-input{ border:none; border-bottom:1px solid #999; border-radius:0; padding:2px 0; min-height:58px; resize:none; }
+    input.num-input, select.tbl-select{ border:none; border-bottom:1px solid #888; border-radius:0; appearance:none; -webkit-appearance:none; background:transparent !important; color:#000 !important; }
+    .diagwrap{ border:1px solid #000 !important; padding:2px; }
+    .diagsvg{ border:none; height:52mm; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progresswrap" role="region" aria-label="Worksheet progress">
+  <span id="prog-text">0 / 17 tasks attempted (0%)</span>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <span class="shared-warn">Shared computer? Click Reset All first.</span>
+</div>
+
+<div class="toolbar" role="toolbar" aria-label="Worksheet actions">
+  <button type="button" onclick="saveToHTML()">Save HTML</button>
+  <button type="button" onclick="exportTXT()">Export .txt</button>
+  <button type="button" onclick="window.print()">Print</button>
+  <button type="button" class="danger" onclick="resetAll()">Reset All</button>
+</div>
+
+<!-- WORKSHEET 1 -->
+<section class="sheet">
+  <h1>IB Economics — Demand Elasticity</h1>
+  <h2>Worksheet 1: Price Elasticity of Demand (PED)</h2>
+  <p class="subtitle">Concept and Calculation (Syllabus 2.3)</p>
+  <div class="namebar">
+    <label>Name: <input type="text" data-id="meta-name" aria-label="Student Name"></label>
+    <label>Class: <input type="text" data-id="meta-class" aria-label="Class"></label>
+    <label>Date: <input type="text" data-id="meta-date" aria-label="Date"></label>
+  </div>
+  <p class="instructions"><strong>Instructions:</strong> Answer the questions and complete the calculations. Show your working.</p>
+
+  <h3>Part A: Definitions</h3>
+  <div class="task-box" data-task="w1q1">
+    <p class="scenario"><strong>1. Define</strong> Price Elasticity of Demand (PED) and write the formula. (2-3 sentences)</p>
+    <textarea class="ans-input" data-id="w1q1" rows="3" aria-label="Worksheet 1 Question 1"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w1q1',['responsiveness','quantity demanded','price','%'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w1q1">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w1q1"></div>
+  </div>
+
+  <div class="task-box" data-task="w1q2">
+    <p class="scenario"><strong>2. Explain</strong> the difference between "price elastic" and "price inelastic" demand. Provide one example of a good for each. (3-4 sentences)</p>
+    <textarea class="ans-input" data-id="w1q2" rows="4" aria-label="Worksheet 1 Question 2"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w1q2',['proportionately greater','proportionately smaller','PED > 1','PED < 1'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w1q2">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w1q2"></div>
+  </div>
+
+  <h3>Part B: Calculations</h3>
+  <p class="scenario">Calculate the PED for the following scenarios. State whether the good is elastic, inelastic, or unit elastic.</p>
+  <table class="match">
+    <tr><th style="width:48%;">Scenario</th><th>Calculation &amp; Answer</th></tr>
+    <tr data-task="w1calcA">
+      <td><strong>Scenario A:</strong> The price of a good falls from $8 to $7. Quantity demanded increases from 4 to 5 units.</td>
+      <td>
+        <textarea class="ans-input" data-id="w1calcA-work" rows="2" placeholder="Show working (%ΔQd / %ΔP)..." aria-label="Scenario A working"></textarea>
+        <div class="calc-row">
+          <label>PED: <input type="number" step="any" class="num-input" data-id="w1calcA-num" aria-label="Scenario A PED value"></label>
+          <select class="tbl-select" data-id="w1calcA-cat" aria-label="Scenario A classification">
+            <option value="">-- Select elasticity --</option>
+            <option value="elastic">Elastic (|PED| &gt; 1)</option>
+            <option value="inelastic">Inelastic (|PED| &lt; 1)</option>
+            <option value="unit">Unit Elastic (|PED| = 1)</option>
+          </select>
+          <button type="button" class="mini-btn" onclick="checkCalc('w1calcA', 2, 'elastic')">Check answer</button>
+        </div>
+        <div class="calc-fb" id="fb-w1calcA"></div>
+        <div class="task-controls"><div class="conf-wrap" data-conf="w1calcA">Confidence:</div></div>
+      </td>
+    </tr>
+    <tr data-task="w1calcB">
+      <td><strong>Scenario B:</strong> The price of a good increases from $5 to $6. Quantity demanded falls from 6 to 5 units.</td>
+      <td>
+        <textarea class="ans-input" data-id="w1calcB-work" rows="2" placeholder="Show working (%ΔQd / %ΔP)..." aria-label="Scenario B working"></textarea>
+        <div class="calc-row">
+          <label>PED: <input type="number" step="any" class="num-input" data-id="w1calcB-num" aria-label="Scenario B PED value"></label>
+          <select class="tbl-select" data-id="w1calcB-cat" aria-label="Scenario B classification">
+            <option value="">-- Select elasticity --</option>
+            <option value="elastic">Elastic (|PED| &gt; 1)</option>
+            <option value="inelastic">Inelastic (|PED| &lt; 1)</option>
+            <option value="unit">Unit Elastic (|PED| = 1)</option>
+          </select>
+          <button type="button" class="mini-btn" onclick="checkCalc('w1calcB', 0.833, 'inelastic')">Check answer</button>
+        </div>
+        <div class="calc-fb" id="fb-w1calcB"></div>
+        <div class="task-controls"><div class="conf-wrap" data-conf="w1calcB">Confidence:</div></div>
+      </td>
+    </tr>
+  </table>
+</section>
+
+<!-- WORKSHEET 2 -->
+<section class="sheet">
+  <h1>IB Economics — Demand Elasticity</h1>
+  <h2>Worksheet 2: PED &amp; Total Revenue</h2>
+  <p class="subtitle">The firm's pricing decision (Syllabus 2.3)</p>
+  <div class="namebar">
+    <label>Name: <input type="text" data-id="meta-name2" aria-label="Student Name"></label>
+    <label>Class: <input type="text" data-id="meta-class2" aria-label="Class"></label>
+    <label>Date: <input type="text" data-id="meta-date2" aria-label="Date"></label>
+  </div>
+  <p class="instructions"><strong>Instructions:</strong> Complete the table and answer the questions based on the relationship between PED and Total Revenue.</p>
+
+  <h3>Part A: The Rule</h3>
+  <div class="task-box" data-task="w2tbl">
+    <p class="scenario">Complete the table to summarize what happens to Total Revenue (TR) when a firm changes its price.</p>
+    <table class="match" id="tbl-w2tbl">
+      <tr><th>Elasticity</th><th>If Price INCREASES...</th><th>If Price DECREASES...</th></tr>
+      <tr>
+        <td>Inelastic (PED &lt; 1)</td>
+        <td>
+          <select class="tbl-select" data-id="w2tbl-1" data-ans="increases" aria-label="Inelastic price increases">
+            <option value="">TR...</option>
+            <option value="increases">TR increases</option>
+            <option value="decreases">TR decreases</option>
+            <option value="unchanged">TR remains unchanged</option>
+          </select>
+        </td>
+        <td>
+          <select class="tbl-select" data-id="w2tbl-2" data-ans="decreases" aria-label="Inelastic price decreases">
+            <option value="">TR...</option>
+            <option value="increases">TR increases</option>
+            <option value="decreases">TR decreases</option>
+            <option value="unchanged">TR remains unchanged</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Elastic (PED &gt; 1)</td>
+        <td>
+          <select class="tbl-select" data-id="w2tbl-3" data-ans="decreases" aria-label="Elastic price increases">
+            <option value="">TR...</option>
+            <option value="increases">TR increases</option>
+            <option value="decreases">TR decreases</option>
+            <option value="unchanged">TR remains unchanged</option>
+          </select>
+        </td>
+        <td>
+          <select class="tbl-select" data-id="w2tbl-4" data-ans="increases" aria-label="Elastic price decreases">
+            <option value="">TR...</option>
+            <option value="increases">TR increases</option>
+            <option value="decreases">TR decreases</option>
+            <option value="unchanged">TR remains unchanged</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Unit Elastic (PED = 1)</td>
+        <td>
+          <select class="tbl-select" data-id="w2tbl-5" data-ans="unchanged" aria-label="Unit elastic price increases">
+            <option value="">TR...</option>
+            <option value="increases">TR increases</option>
+            <option value="decreases">TR decreases</option>
+            <option value="unchanged">TR remains unchanged</option>
+          </select>
+        </td>
+        <td>
+          <select class="tbl-select" data-id="w2tbl-6" data-ans="unchanged" aria-label="Unit elastic price decreases">
+            <option value="">TR...</option>
+            <option value="increases">TR increases</option>
+            <option value="decreases">TR decreases</option>
+            <option value="unchanged">TR remains unchanged</option>
+          </select>
+        </td>
+      </tr>
+    </table>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTable('tbl-w2tbl')">Check table</button>
+      </div>
+      <div class="conf-wrap" data-conf="w2tbl">Confidence:</div>
+    </div>
+  </div>
+
+  <h3>Part B: Application</h3>
+  <div class="task-box" data-task="w2q1">
+    <p class="scenario"><strong>Explain</strong> why a firm selling a product with inelastic demand should <em>increase</em> its price to maximize total revenue. (3-4 sentences)</p>
+    <textarea class="ans-input" data-id="w2q1" rows="3" aria-label="Worksheet 2 Question 1"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w2q1',['percentage','price','quantity demanded','total revenue'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w2q1">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w2q1"></div>
+  </div>
+
+  <div class="task-box" data-task="w2q2">
+    <p class="scenario"><strong>Real-World Link:</strong> Why is the government interested in the PED of cigarettes when deciding whether to increase taxes on them? (3-4 sentences)</p>
+    <textarea class="ans-input" data-id="w2q2" rows="3" aria-label="Worksheet 2 Question 2"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w2q2',['inelastic','addictive','tax revenue','quantity demanded'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w2q2">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w2q2"></div>
+  </div>
+</section>
+
+<!-- WORKSHEET 3 -->
+<section class="sheet">
+  <h1>IB Economics — Demand Elasticity</h1>
+  <h2>Worksheet 3: Determinants of PED</h2>
+  <p class="subtitle">What makes demand elastic or inelastic? (Syllabus 2.3)</p>
+  <div class="namebar">
+    <label>Name: <input type="text" data-id="meta-name3" aria-label="Student Name"></label>
+    <label>Class: <input type="text" data-id="meta-class3" aria-label="Class"></label>
+    <label>Date: <input type="text" data-id="meta-date3" aria-label="Date"></label>
+  </div>
+  <p class="instructions"><strong>Instructions:</strong> Explain how each of the following factors affects the price elasticity of demand.</p>
+
+  <div class="task-box" data-task="w3q1">
+    <h3>1. Availability of Substitutes</h3>
+    <p class="scenario">Explain why a good with many close substitutes (e.g., Cola) is more elastic than a good with few substitutes (e.g., asthma inhalers). (3-4 sentences)</p>
+    <textarea class="ans-input" data-id="w3q1" rows="3" aria-label="Worksheet 3 Question 1"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w3q1',['substitutes','switch','elastic','inelastic'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w3q1">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w3q1"></div>
+  </div>
+
+  <div class="task-box" data-task="w3q2">
+    <h3>2. Time Span</h3>
+    <p class="scenario">Explain why demand is often more inelastic in the short term and more elastic in the long term. Use the example of household heating from your notes. (4-5 sentences)</p>
+    <textarea class="ans-input" data-id="w3q2" rows="4" aria-label="Worksheet 3 Question 2"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w3q2',['short term','long term','alternatives','adjust'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w3q2">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w3q2"></div>
+  </div>
+
+  <div class="task-box" data-task="w3q3">
+    <h3>3. Proportion of Income</h3>
+    <p class="scenario">Explain how the proportion of income spent on a good affects its PED. (2-3 sentences)</p>
+    <textarea class="ans-input" data-id="w3q3" rows="3" aria-label="Worksheet 3 Question 3"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w3q3',['proportion','income','inelastic','elastic'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w3q3">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w3q3"></div>
+  </div>
+
+  <div class="task-box" data-task="w3q4">
+    <h3>4. Necessity vs. Luxury</h3>
+    <p class="scenario">Explain why necessities (e.g., milk) tend to be inelastic and luxuries (e.g., chocolate) tend to be elastic. (3 sentences)</p>
+    <textarea class="ans-input" data-id="w3q4" rows="3" aria-label="Worksheet 3 Question 4"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w3q4',['necessities','essential','luxuries','discretionary'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w3q4">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w3q4"></div>
+  </div>
+</section>
+
+<!-- WORKSHEET 4 -->
+<section class="sheet">
+  <h1>IB Economics — Demand Elasticity</h1>
+  <h2>Worksheet 4: Income Elasticity of Demand (YED)</h2>
+  <p class="subtitle">Normal vs. Inferior Goods (Syllabus 2.4)</p>
+  <div class="namebar">
+    <label>Name: <input type="text" data-id="meta-name4" aria-label="Student Name"></label>
+    <label>Class: <input type="text" data-id="meta-class4" aria-label="Class"></label>
+    <label>Date: <input type="text" data-id="meta-date4" aria-label="Date"></label>
+  </div>
+  <p class="instructions"><strong>Instructions:</strong> Answer the questions and complete the calculations.</p>
+
+  <h3>Part A: The Formula &amp; Categories</h3>
+  <div class="task-box" data-task="w4q1">
+    <p class="scenario"><strong>1. Define</strong> Income Elasticity of Demand (YED) and write the formula. (2 sentences)</p>
+    <textarea class="ans-input" data-id="w4q1" rows="3" aria-label="Worksheet 4 Question 1"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w4q1',['responsiveness','quantity demanded','income','%'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w4q1">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w4q1"></div>
+  </div>
+
+  <div class="task-box" data-task="w4tbl">
+    <p class="scenario"><strong>2. Complete</strong> the table below summarizing the values for YED.</p>
+    <table class="match" id="tbl-w4tbl">
+      <tr><th style="width:28%;">YED Value</th><th style="width:36%;">Type of Good</th><th>Example</th></tr>
+      <tr>
+        <td>Negative (&lt; 0)</td>
+        <td>
+          <select class="tbl-select" data-id="w4tbl-1" data-ans="inferior" aria-label="Negative YED good type">
+            <option value="">-- Select type --</option>
+            <option value="inferior">Inferior good</option>
+            <option value="necessity">Normal good (Necessity / income inelastic)</option>
+            <option value="luxury">Normal good (Luxury / income elastic)</option>
+          </select>
+        </td>
+        <td><input type="text" class="num-input" style="width:100%;" data-id="w4tbl-ex1" placeholder="e.g., plain-pack bread" aria-label="Inferior good example"></td>
+      </tr>
+      <tr>
+        <td>0 to 1</td>
+        <td>
+          <select class="tbl-select" data-id="w4tbl-2" data-ans="necessity" aria-label="0 to 1 YED good type">
+            <option value="">-- Select type --</option>
+            <option value="inferior">Inferior good</option>
+            <option value="necessity">Normal good (Necessity / income inelastic)</option>
+            <option value="luxury">Normal good (Luxury / income elastic)</option>
+          </select>
+        </td>
+        <td><input type="text" class="num-input" style="width:100%;" data-id="w4tbl-ex2" placeholder="e.g., milk" aria-label="Necessity good example"></td>
+      </tr>
+      <tr>
+        <td>Greater than 1</td>
+        <td>
+          <select class="tbl-select" data-id="w4tbl-3" data-ans="luxury" aria-label="Greater than 1 YED good type">
+            <option value="">-- Select type --</option>
+            <option value="inferior">Inferior good</option>
+            <option value="necessity">Normal good (Necessity / income inelastic)</option>
+            <option value="luxury">Normal good (Luxury / income elastic)</option>
+          </select>
+        </td>
+        <td><input type="text" class="num-input" style="width:100%;" data-id="w4tbl-ex3" placeholder="e.g., new car / holiday" aria-label="Luxury good example"></td>
+      </tr>
+    </table>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTable('tbl-w4tbl')">Check table</button>
+      </div>
+      <div class="conf-wrap" data-conf="w4tbl">Confidence:</div>
+    </div>
+  </div>
+
+  <h3>Part B: Calculations</h3>
+  <div class="task-box" data-task="w4calc">
+    <p class="scenario">A consumer's income increases from $20,000 to $25,000. Their quantity demanded for a good falls from 30 units to 25 units.</p>
+    <p class="scenario"><strong>Calculate</strong> the YED and state whether the good is normal, inferior, a necessity, or a luxury. (4 marks)</p>
+    <textarea class="ans-input" data-id="w4calc-work" rows="2" placeholder="Show working (%ΔQd / %ΔY)..." aria-label="Worksheet 4 calculation working"></textarea>
+    <div class="calc-row">
+      <label>YED: <input type="number" step="any" class="num-input" data-id="w4calc-num" aria-label="Worksheet 4 YED value"></label>
+      <select class="tbl-select" data-id="w4calc-cat" aria-label="Worksheet 4 good classification">
+        <option value="">-- Select classification --</option>
+        <option value="inferior">Inferior good</option>
+        <option value="necessity">Normal good — Necessity</option>
+        <option value="luxury">Normal good — Luxury</option>
+      </select>
+      <button type="button" class="mini-btn" onclick="checkCalcSigned('w4calc', -0.667, 'inferior')">Check answer</button>
+    </div>
+    <div class="calc-fb" id="fb-w4calc"></div>
+    <div class="task-controls"><div class="conf-wrap" data-conf="w4calc">Confidence:</div></div>
+  </div>
+</section>
+
+<!-- WORKSHEET 5 -->
+<section class="sheet">
+  <h1>IB Economics — Demand Elasticity</h1>
+  <h2>Worksheet 5: Real-World Applications</h2>
+  <p class="subtitle">Primary commodities &amp; Engel Curves (Syllabus 2.3, 2.4)</p>
+  <div class="namebar">
+    <label>Name: <input type="text" data-id="meta-name5" aria-label="Student Name"></label>
+    <label>Class: <input type="text" data-id="meta-class5" aria-label="Class"></label>
+    <label>Date: <input type="text" data-id="meta-date5" aria-label="Date"></label>
+  </div>
+
+  <h3>Part A: Primary Commodities vs Manufactured Goods</h3>
+  <div class="task-box" data-task="w5q1">
+    <p class="scenario"><strong>Explain</strong> why primary commodities (e.g., cotton, coffee beans) tend to have more inelastic demand compared to manufactured goods (e.g., phones, pens). (3-4 sentences)</p>
+    <textarea class="ans-input" data-id="w5q1" rows="3" aria-label="Worksheet 5 Question 1"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w5q1',['substitutes','necessities','inelastic','manufactured'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w5q1">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w5q1"></div>
+  </div>
+
+  <h3>Part B: Engel Curves</h3>
+  <div class="task-box" data-task="w5d1">
+    <p class="scenario">An Engel Curve shows the relationship between income and the demand for a product.</p>
+    <p class="labels"><em>Diagram Task:</em> Draw an Engel Curve for potatoes, showing how demand might eventually fall at high incomes. (Click to place smooth control points; click <strong>Done</strong> or press <strong>Esc</strong> to finish.)</p>
+    <div class="diagwrap"
+         data-diag-id="w5d1"
+         data-curve-type="smooth"
+         data-snap="off"
+         data-modes="draw,text,erase"
+         data-xlabel="Quantity Demanded (Qd)"
+         data-ylabel="Income (Y)">
+    </div>
+    <div class="task-controls">
+      <div class="conf-wrap" data-conf="w5d1">Confidence:</div>
+    </div>
+  </div>
+
+  <div class="task-box" data-task="w5q2">
+    <p class="scenario"><strong>Explain</strong> why the Engel Curve for potatoes eventually curves downwards (or bends backward) at higher income levels. (3 sentences)</p>
+    <textarea class="ans-input" data-id="w5q2" rows="3" aria-label="Worksheet 5 Question 2"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w5q2',['inferior','income','substitute','negative'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w5q2">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w5q2"></div>
+  </div>
+
+  <h3>Part C: Sectoral Changes</h3>
+  <div class="task-box" data-task="w5q3">
+    <p class="scenario"><strong>Explain</strong> how the YED of different goods helps explain why a country's economy shifts from primary to secondary to tertiary production as it grows. (4-5 sentences)</p>
+    <textarea class="ans-input" data-id="w5q3" rows="4" aria-label="Worksheet 5 Question 3"></textarea>
+    <div class="task-controls">
+      <div class="btn-group">
+        <button type="button" class="mini-btn" onclick="checkTerms('w5q3',['primary','secondary','tertiary','YED'])">Check key terms</button>
+      </div>
+      <div class="conf-wrap" data-conf="w5q3">Confidence:</div>
+    </div>
+    <div class="chips" id="chips-w5q3"></div>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- DIAGRAM ENGINE v1 -->
+<script>
+(function(){
+  const DIAGS = {};
+  const NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, parent){
+    const n = document.createElementNS(NS, tag);
+    if(attrs) for(const k in attrs) n.setAttribute(k, attrs[k]);
+    if(parent) parent.appendChild(n);
+    return n;
+  }
+
+  function cloneData(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+  function catmullRomToBezier(pts){
+    if(pts.length < 2) return "";
+    if(pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for(let i = 0; i < pts.length - 1; i++){
+      const p0 = pts[i === 0 ? i : i - 1];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x} ${p2.y}`;
+    }
+    return d;
+  }
+
+  function polyPath(pts){
+    if(!pts.length) return "";
+    return "M " + pts.map(p => `${p.x} ${p.y}`).join(" L ");
+  }
+
+  function distToSegment(p, v, w){
+    const l2 = (v.x - w.x)**2 + (v.y - w.y)**2;
+    if(l2 === 0) return Math.hypot(p.x - v.x, p.y - v.y);
+    let t = ((p.x - v.x)*(w.x - v.x) + (p.y - v.y)*(w.y - v.y)) / l2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(p.x - (v.x + t*(w.x - v.x)), p.y - (v.y + t*(w.y - v.y)));
+  }
+
+  function pushUndo(d){
+    d.state.undo.push(cloneData({ curves: d.state.curves, arrows: d.state.arrows, texts: d.state.texts }));
+    if(d.state.undo.length > 50) d.state.undo.shift();
+  }
+
+  function persist(d){
+    if(typeof window.__diagPersist === "function"){
+      window.__diagPersist(d.id, d.state);
+    }
+  }
+
+  function snapPt(d, pt){
+    if(d.cfg.snap === "grid"){
+      return { x: Math.round(pt.x / 10) * 10, y: Math.round(pt.y / 10) * 10 };
+    }
+    return { x: Math.round(pt.x), y: Math.round(pt.y) };
+  }
+
+  function svgPoint(svg, evt){
+    const rect = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const x = ((evt.clientX - rect.left) / rect.width) * vb.width;
+    const y = ((evt.clientY - rect.top) / rect.height) * vb.height;
+    return { x: Math.max(40, Math.min(480, x)), y: Math.max(10, Math.min(200, y)) };
+  }
+
+  function collapseDuplicates(pts){
+    const out = [];
+    for(const p of pts){
+      if(!out.length || out[out.length - 1].x !== p.x || out[out.length - 1].y !== p.y){
+        out.push(p);
+      }
+    }
+    return out;
+  }
+
+  function finishCurve(d, discard){
+    if(!d.build) return;
+    const idx = d.build.idx;
+    d.build = null;
+    updateActionBtns(d);
+    const c = d.state.curves[idx];
+    if(!c) return;
+    if(discard){
+      d.state.curves.splice(idx, 1);
+      if(d.state.undo.length) d.state.undo.pop();
+      d.selected = -1;
+      render(d);
+      return;
+    }
+    c.points = collapseDuplicates(c.points);
+    if(c.points.length < 2){
+      d.state.curves.splice(idx, 1);
+      if(d.state.undo.length) d.state.undo.pop();
+      d.selected = -1;
+    } else {
+      d.selected = idx;
+      persist(d);
+    }
+    render(d);
+  }
+
+  function updateActionBtns(d){
+    if(!d.doneBtn || !d.cancelBtn) return;
+    const active = !!d.build;
+    d.doneBtn.style.display = active ? "inline-block" : "none";
+    d.cancelBtn.style.display = active ? "inline-block" : "none";
+  }
+
+  function render(d){
+    const ul = d.userLayer;
+    while(ul.firstChild) ul.removeChild(ul.firstChild);
+
+    d.state.curves.forEach((c, idx) => {
+      const isBuild = d.build && d.build.idx === idx;
+      let pts = c.points.slice();
+      if(isBuild && d.build.cur) pts.push(d.build.cur);
+      if(pts.length === 1){
+        el("circle", { cx: pts[0].x, cy: pts[0].y, r: 4, fill: c.color || "#0b5cad" }, ul);
+      } else if(pts.length >= 2){
+        const pathD = c.smooth ? catmullRomToBezier(pts) : polyPath(pts);
+        el("path", {
+          d: pathD,
+          fill: "none",
+          stroke: c.color || "#0b5cad",
+          "stroke-width": idx === d.selected ? "3" : "2.4",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round"
+        }, ul);
+      }
+      if((idx === d.selected || isBuild) && (d.mode === "draw" || d.mode === "addPoint")){
+        c.points.forEach((p, pIdx) => {
+          const h = el("circle", {
+            cx: p.x, cy: p.y, r: 4.5,
+            fill: "#fff", stroke: "#0b5cad", "stroke-width": "1.8",
+            tabindex: "0", "data-cidx": idx, "data-pidx": pIdx
+          }, ul);
+          h.addEventListener("keydown", e => {
+            const step = e.shiftKey ? 10 : 2;
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){
+              e.preventDefault();
+              pushUndo(d);
+              if(e.key === "ArrowUp") p.y = Math.max(10, p.y - step);
+              if(e.key === "ArrowDown") p.y = Math.min(200, p.y + step);
+              if(e.key === "ArrowLeft") p.x = Math.max(40, p.x - step);
+              if(e.key === "ArrowRight") p.x = Math.min(480, p.x + step);
+              persist(d);
+              render(d);
+            }
+          });
+        });
+      }
+      if(isBuild && c.points.length){
+        const last = c.points[c.points.length - 1];
+        el("circle", {
+          cx: last.x, cy: last.y, r: 8,
+          fill: "none", stroke: "#0b5cad", "stroke-width": "1.4", "stroke-dasharray": "3 2"
+        }, ul);
+      }
+    });
+
+    d.state.arrows.forEach(a => {
+      el("line", {
+        x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2,
+        stroke: "#cf222e", "stroke-width": "2", "marker-end": `url(#arrow-${d.id})`
+      }, ul);
+    });
+
+    d.state.texts.forEach(t => {
+      const tx = el("text", {
+        x: t.x, y: t.y, fill: "#1a1a1a", "font-size": "12", "font-weight": "600", "font-family": "Segoe UI, Arial, sans-serif"
+      }, ul);
+      tx.textContent = t.text;
+    });
+  }
+
+  window.initDiagram = function(id){
+    const wrap = document.querySelector(`.diagwrap[data-diag-id="${id}"]`);
+    if(!wrap) return;
+    const cfg = {
+      id,
+      curveType: wrap.dataset.curveType || "straight",
+      modes: (wrap.dataset.modes || "draw,text,erase").split(",").map(s => s.trim()).filter(Boolean),
+      snap: wrap.dataset.snap || "off",
+      shiftDir: wrap.dataset.shiftDir || "right",
+      xlabel: wrap.dataset.xlabel || "Quantity",
+      ylabel: wrap.dataset.ylabel || "Price"
+    };
+
+    const existing = DIAGS[id] && DIAGS[id].state
+      ? DIAGS[id].state
+      : { curves: [], arrows: [], texts: [], undo: [] };
+
+    wrap.innerHTML = "";
+    const tools = document.createElement("div");
+    tools.className = "diagtools";
+    wrap.appendChild(tools);
+
+    const svg = el("svg", { class: "diagsvg", viewBox: "0 0 500 230", role: "img", "aria-label": "Interactive economic diagram" }, wrap);
+    const defs = el("defs", {}, svg);
+    const marker = el("marker", { id: `arrow-${id}`, markerWidth: "8", markerHeight: "8", refX: "6", refY: "3", orient: "auto" }, defs);
+    el("path", { d: "M0,0 L0,6 L7,3 z", fill: "#cf222e" }, marker);
+
+    const gridLayer = el("g", { class: "gridlayer" }, svg);
+    for(let x = 40; x <= 480; x += 20){
+      el("line", { x1: x, y1: 10, x2: x, y2: 200, stroke: "#f1f5f9", "stroke-width": "1" }, gridLayer);
+    }
+    for(let y = 10; y <= 200; y += 20){
+      el("line", { x1: 40, y1: y, x2: 480, y2: y, stroke: "#f1f5f9", "stroke-width": "1" }, gridLayer);
+    }
+    el("line", { x1: 40, y1: 10, x2: 40, y2: 200, stroke: "#1a1a1a", "stroke-width": "1.8" }, gridLayer);
+    el("line", { x1: 40, y1: 200, x2: 480, y2: 200, stroke: "#1a1a1a", "stroke-width": "1.8" }, gridLayer);
+    const yLbl = el("text", { x: 14, y: 110, fill: "#1a1a1a", "font-size": "11", "font-weight": "600", transform: "rotate(-90 14 110)", "text-anchor": "middle" }, gridLayer);
+    yLbl.textContent = cfg.ylabel;
+    const xLbl = el("text", { x: 260, y: 222, fill: "#1a1a1a", "font-size": "11", "font-weight": "600", "text-anchor": "middle" }, gridLayer);
+    xLbl.textContent = cfg.xlabel;
+    const orig = el("text", { x: 30, y: 212, fill: "#444", "font-size": "10.5" }, gridLayer);
+    orig.textContent = "0";
+
+    const userLayer = el("g", { class: "userlayer" }, svg);
+
+    const d = {
+      id, cfg, wrap, svg, userLayer,
+      state: existing,
+      mode: cfg.modes[0] || "draw",
+      selected: existing.curves.length ? existing.curves.length - 1 : -1,
+      build: null,
+      dragVertex: null,
+      arrowStart: null,
+      freePts: null
+    };
+    DIAGS[id] = d;
+
+    const labels = {
+      draw: "Draw",
+      addPoint: "+ Point",
+      free: "~ Free",
+      arrow: "\u2192 Arrow",
+      shift: "\u2194 Shift",
+      text: "A Text",
+      erase: "Erase"
+    };
+
+    const modeBtns = {};
+    function setMode(m){
+      if(d.build) finishCurve(d, false);
+      d.mode = m;
+      Object.keys(modeBtns).forEach(k => modeBtns[k].classList.toggle("active", k === m));
+      render(d);
+    }
+
+    cfg.modes.forEach(m => {
+      if(m === "shift"){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = labels.shift;
+        b.addEventListener("click", () => {
+          if(d.build) finishCurve(d, false);
+          if(d.selected < 0 || !d.state.curves[d.selected]) return;
+          pushUndo(d);
+          const src = cloneData(d.state.curves[d.selected]);
+          const dx = cfg.shiftDir === "left" ? -35 : 35;
+          src.points = src.points.map(p => ({ x: Math.max(40, Math.min(480, p.x + dx)), y: p.y }));
+          d.state.curves.push(src);
+          d.selected = d.state.curves.length - 1;
+          persist(d);
+          render(d);
+        });
+        tools.appendChild(b);
+        return;
+      }
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = labels[m] || m;
+      b.addEventListener("click", () => setMode(m));
+      tools.appendChild(b);
+      modeBtns[m] = b;
+    });
+
+    const doneBtn = document.createElement("button");
+    doneBtn.type = "button";
+    doneBtn.textContent = "Done";
+    doneBtn.className = "diag-done";
+    doneBtn.style.display = "none";
+    doneBtn.addEventListener("click", () => finishCurve(d, false));
+    tools.appendChild(doneBtn);
+    d.doneBtn = doneBtn;
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.className = "diag-cancel";
+    cancelBtn.style.display = "none";
+    cancelBtn.addEventListener("click", () => finishCurve(d, true));
+    tools.appendChild(cancelBtn);
+    d.cancelBtn = cancelBtn;
+
+    const undoBtn = document.createElement("button");
+    undoBtn.type = "button";
+    undoBtn.textContent = "Undo";
+    undoBtn.addEventListener("click", () => window.diagUndo(id));
+    tools.appendChild(undoBtn);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", () => window.diagClear(id));
+    tools.appendChild(clearBtn);
+
+    const fb = document.createElement("div");
+    fb.className = "diagfallback";
+    fb.innerHTML = `<label>Can't draw? Describe your diagram: <input type="text" data-id="diagdesc-${id}" placeholder="Describe curve shape, axes, and direction..."></label>`;
+    wrap.appendChild(fb);
+
+    svg.addEventListener("pointerdown", e => {
+      if(e.button !== 0) return;
+      const raw = svgPoint(svg, e);
+      const pt = snapPt(d, raw);
+
+      if(d.mode === "draw"){
+        if(!d.build && d.selected >= 0 && d.state.curves[d.selected]){
+          const pts = d.state.curves[d.selected].points;
+          for(let i = 0; i < pts.length; i++){
+            if(Math.hypot(raw.x - pts[i].x, raw.y - pts[i].y) <= 8){
+              pushUndo(d);
+              d.dragVertex = { cIdx: d.selected, pIdx: i };
+              svg.setPointerCapture(e.pointerId);
+              return;
+            }
+          }
+        }
+
+        if(cfg.curveType === "free"){
+          pushUndo(d);
+          d.freePts = [pt];
+          svg.setPointerCapture(e.pointerId);
+          return;
+        }
+
+        if(!d.build){
+          pushUndo(d);
+          const smooth = cfg.curveType === "smooth";
+          d.state.curves.push({ points: [pt], smooth, color: "#0b5cad" });
+          const idx = d.state.curves.length - 1;
+          d.selected = idx;
+          d.build = { idx, cur: pt, wasPush: true };
+          updateActionBtns(d);
+          render(d);
+        } else {
+          const c = d.state.curves[d.build.idx];
+          c.points.push(pt);
+          d.build.cur = pt;
+          if(cfg.curveType === "straight" && !e.shiftKey){
+            finishCurve(d, false);
+          } else {
+            render(d);
+          }
+        }
+      } else if(d.mode === "addPoint"){
+        if(d.selected >= 0 && d.state.curves[d.selected]){
+          pushUndo(d);
+          d.state.curves[d.selected].points.push(pt);
+          persist(d);
+          render(d);
+        }
+      } else if(d.mode === "free"){
+        pushUndo(d);
+        d.freePts = [pt];
+        svg.setPointerCapture(e.pointerId);
+      } else if(d.mode === "arrow"){
+        pushUndo(d);
+        d.arrowStart = pt;
+        d.state.arrows.push({ x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y });
+        svg.setPointerCapture(e.pointerId);
+        render(d);
+      } else if(d.mode === "text"){
+        const txt = prompt("Enter label text (e.g., Engel Curve, Y, Qd):");
+        if(txt && txt.trim()){
+          pushUndo(d);
+          d.state.texts.push({ x: pt.x, y: pt.y, text: txt.trim() });
+          persist(d);
+          render(d);
+        }
+      } else if(d.mode === "erase"){
+        for(let i = d.state.texts.length - 1; i >= 0; i--){
+          if(Math.hypot(raw.x - d.state.texts[i].x, raw.y - d.state.texts[i].y) < 22){
+            pushUndo(d);
+            d.state.texts.splice(i, 1);
+            persist(d);
+            render(d);
+            return;
+          }
+        }
+        for(let i = d.state.arrows.length - 1; i >= 0; i--){
+          const a = d.state.arrows[i];
+          if(distToSegment(raw, {x:a.x1,y:a.y1}, {x:a.x2,y:a.y2}) < 10){
+            pushUndo(d);
+            d.state.arrows.splice(i, 1);
+            persist(d);
+            render(d);
+            return;
+          }
+        }
+        for(let i = d.state.curves.length - 1; i >= 0; i--){
+          const pts = d.state.curves[i].points;
+          for(let j = 0; j < pts.length - 1; j++){
+            if(distToSegment(raw, pts[j], pts[j+1]) < 12){
+              pushUndo(d);
+              d.state.curves.splice(i, 1);
+              d.selected = d.state.curves.length - 1;
+              persist(d);
+              render(d);
+              return;
+            }
+          }
+        }
+      }
+    });
+
+    svg.addEventListener("pointermove", e => {
+      const pt = snapPt(d, svgPoint(svg, e));
+      if(d.build){
+        d.build.cur = pt;
+        render(d);
+      } else if(d.dragVertex){
+        const c = d.state.curves[d.dragVertex.cIdx];
+        if(c) c.points[d.dragVertex.pIdx] = pt;
+        render(d);
+      } else if(d.freePts){
+        const last = d.freePts[d.freePts.length - 1];
+        if(Math.hypot(pt.x - last.x, pt.y - last.y) >= 4){
+          d.freePts.push(pt);
+          const preview = cloneData(d.state);
+          preview.curves.push({ points: d.freePts, smooth: true, color: "#0b5cad" });
+          const saved = d.state;
+          d.state = preview;
+          render(d);
+          d.state = saved;
+        }
+      } else if(d.arrowStart){
+        const a = d.state.arrows[d.state.arrows.length - 1];
+        if(a){ a.x2 = pt.x; a.y2 = pt.y; render(d); }
+      }
+    });
+
+    svg.addEventListener("pointerup", () => {
+      if(d.dragVertex){
+        d.dragVertex = null;
+        persist(d);
+        render(d);
+      } else if(d.freePts){
+        const pts = collapseDuplicates(d.freePts);
+        d.freePts = null;
+        if(pts.length >= 2){
+          d.state.curves.push({ points: pts, smooth: true, color: "#0b5cad" });
+          d.selected = d.state.curves.length - 1;
+          persist(d);
+        } else if(d.state.undo.length){
+          d.state.undo.pop();
+        }
+        render(d);
+      } else if(d.arrowStart){
+        d.arrowStart = null;
+        const a = d.state.arrows[d.state.arrows.length - 1];
+        if(a && Math.hypot(a.x2 - a.x1, a.y2 - a.y1) < 5){
+          d.state.arrows.pop();
+          if(d.state.undo.length) d.state.undo.pop();
+        } else {
+          persist(d);
+        }
+        render(d);
+      }
+    });
+
+    svg.addEventListener("pointercancel", () => {
+      if(d.build) finishCurve(d, false);
+      d.dragVertex = null;
+      d.freePts = null;
+      d.arrowStart = null;
+    });
+
+    setMode(d.mode);
+    render(d);
+  };
+
+  window.addEventListener("keydown", e => {
+    if(e.key === "Escape"){
+      Object.values(DIAGS).forEach(d => { if(d.build) finishCurve(d, false); });
+    }
+  });
+
+  window.diagUndo = function(id){
+    const d = DIAGS[id];
+    if(!d) return;
+    if(d.build) finishCurve(d, false);
+    if(!d.state.undo.length) return;
+    const prev = d.state.undo.pop();
+    d.state.curves = prev.curves;
+    d.state.arrows = prev.arrows;
+    d.state.texts = prev.texts;
+    d.selected = d.state.curves.length - 1;
+    persist(d);
+    render(d);
+  };
+
+  window.diagClear = function(id){
+    const d = DIAGS[id];
+    if(!d) return;
+    if(d.build) finishCurve(d, true);
+    pushUndo(d);
+    d.state.curves = [];
+    d.state.arrows = [];
+    d.state.texts = [];
+    d.selected = -1;
+    persist(d);
+    render(d);
+  };
+
+  window.__diagState = function(){
+    const out = {};
+    Object.keys(DIAGS).forEach(id => {
+      out["diag-" + id] = JSON.stringify(DIAGS[id].state);
+    });
+    return out;
+  };
+
+  window.__diagSetState = function(id, state){
+    if(!DIAGS[id]) DIAGS[id] = { id };
+    DIAGS[id].state = {
+      curves: state.curves || [],
+      arrows: state.arrows || [],
+      texts: state.texts || [],
+      undo: state.undo || []
+    };
+  };
+})();
+</script>
+
+<!-- MAIN INTERACTIVITY SCRIPT -->
+<script>
+const PREFIX = "ib-econ-elasticity-stu-";
+const store = {
+  get(k, def){ try{ const v = localStorage.getItem(PREFIX + k); return v === null ? def : v; }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem(PREFIX + k, v); }catch(e){} },
+  clearAll(){
+    try{
+      Object.keys(localStorage).forEach(k => { if(k.startsWith(PREFIX)) localStorage.removeItem(k); });
+    }catch(e){}
+  }
+};
+
+window.__diagPersist = function(id, state){
+  store.set("diag-" + id, JSON.stringify(state));
+  updateProgress();
+};
+
+function loadEmbeddedState(){
+  const tag = document.getElementById("4 - demand elasticity short-saved-state");
+  if(!tag || !tag.textContent.trim()) return;
+  try{
+    const data = JSON.parse(tag.textContent);
+    store.clearAll();
+    Object.keys(data).forEach(k => store.set(k, data[k]));
+  }catch(e){ console.warn("Could not parse embedded state", e); }
+}
+
+function loadDiagrams(){
+  document.querySelectorAll(".diagwrap").forEach(el => {
+    const id = el.dataset.diagId;
+    const raw = store.get("diag-" + id, null);
+    if(raw){
+      try{ window.__diagSetState(id, JSON.parse(raw)); }catch(e){}
+    }
+    window.initDiagram(id);
+  });
+}
+
+function bindFields(){
+  document.querySelectorAll("[data-id]").forEach(el => {
+    const id = el.dataset.id;
+    const stored = store.get(id, null);
+    if(stored !== null){
+      if(el.type === "checkbox") el.checked = stored === "true";
+      else el.value = stored;
+    } else if(el.value){
+      store.set(id, el.value);
+    }
+    const ev = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "input";
+    el.addEventListener(ev, () => {
+      store.set(id, el.type === "checkbox" ? String(el.checked) : el.value);
+      if(el.classList.contains("cell-ok") || el.classList.contains("cell-bad")){
+        el.classList.remove("cell-ok", "cell-bad");
+      }
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll(".conf-wrap").forEach(wrap => {
+    const key = "conf-" + wrap.dataset.conf;
+    const saved = store.get(key, "");
+    for(let i = 1; i <= 5; i++){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "conf-btn" + (saved === String(i) ? " active" : "");
+      b.textContent = i;
+      b.setAttribute("aria-label", `Confidence ${i} out of 5`);
+      b.addEventListener("click", () => {
+        wrap.querySelectorAll(".conf-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        store.set(key, String(i));
+      });
+      wrap.appendChild(b);
+    }
+  });
+}
+
+function updateProgress(){
+  const tasks = document.querySelectorAll("[data-task]");
+  let attempted = 0;
+  tasks.forEach(t => {
+    const tid = t.dataset.task;
+    if(tid === "w5d1"){
+      const raw = store.get("diag-w5d1", null);
+      let hasSvg = false;
+      if(raw){
+        try{
+          const st = JSON.parse(raw);
+          hasSvg = (st.curves && st.curves.length > 0) || (st.arrows && st.arrows.length > 0) || (st.texts && st.texts.length > 0);
+        }catch(e){}
+      }
+      const desc = store.get("diagdesc-w5d1", "").trim();
+      if(hasSvg || desc.length > 0) attempted++;
+      return;
+    }
+    const fields = t.querySelectorAll("textarea[data-id], input[data-id], select[data-id]");
+    let filled = false;
+    fields.forEach(f => { if(f.value && f.value.trim().length > 0) filled = true; });
+    if(filled) attempted++;
+  });
+  const total = tasks.length;
+  const pct = total ? Math.round((attempted / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${attempted} / ${total} tasks attempted (${pct}%)`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+}
+
+function checkTerms(id, terms){
+  const ta = document.querySelector(`textarea[data-id="${id}"]`);
+  const box = document.getElementById("chips-" + id);
+  if(!ta || !box) return;
+  const txt = ta.value.toLowerCase();
+  box.innerHTML = "";
+  let hit = 0;
+  terms.forEach(term => {
+    const ok = txt.includes(term.toLowerCase());
+    if(ok) hit++;
+    const sp = document.createElement("span");
+    sp.className = ok ? "chip-ok" : "chip-miss";
+    sp.textContent = (ok ? "✓ " : "✗ ") + term;
+    box.appendChild(sp);
+  });
+  const sum = document.createElement("span");
+  sum.className = "term-summary";
+  sum.textContent = `(${hit}/${terms.length} key terms detected)`;
+  box.appendChild(sum);
+}
+
+function checkCalc(prefix, absExpected, expectedCat){
+  const numEl = document.querySelector(`input[data-id="${prefix}-num"]`);
+  const catEl = document.querySelector(`select[data-id="${prefix}-cat"]`);
+  const fb = document.getElementById("fb-" + prefix);
+  const val = parseFloat(numEl.value);
+  const numOk = !isNaN(val) && Math.abs(Math.abs(val) - absExpected) <= 0.03;
+  const catOk = catEl.value === expectedCat;
+
+  numEl.classList.toggle("cell-ok", numOk);
+  numEl.classList.toggle("cell-bad", !numOk);
+  catEl.classList.toggle("cell-ok", catOk);
+  catEl.classList.toggle("cell-bad", !catOk);
+
+  if(numOk && catOk){
+    fb.className = "calc-fb fb-ok";
+    fb.textContent = "✓ Correct!";
+  } else if(!numOk && catOk){
+    fb.className = "calc-fb fb-bad";
+    fb.textContent = "✗ Category is right, but the number is off.";
+  } else if(numOk && !catOk){
+    fb.className = "calc-fb fb-bad";
+    fb.textContent = "✗ Number is right, but check your elasticity category.";
+  } else {
+    fb.className = "calc-fb fb-bad";
+    fb.textContent = "✗ Number is off — recheck your formula and category.";
+  }
+}
+
+function checkCalcSigned(prefix, signedExpected, expectedCat){
+  const numEl = document.querySelector(`input[data-id="${prefix}-num"]`);
+  const catEl = document.querySelector(`select[data-id="${prefix}-cat"]`);
+  const fb = document.getElementById("fb-" + prefix);
+  const val = parseFloat(numEl.value);
+  const numOk = !isNaN(val) && Math.abs(val - signedExpected) <= 0.03;
+  const catOk = catEl.value === expectedCat;
+
+  numEl.classList.toggle("cell-ok", numOk);
+  numEl.classList.toggle("cell-bad", !numOk);
+  catEl.classList.toggle("cell-ok", catOk);
+  catEl.classList.toggle("cell-bad", !catOk);
+
+  if(numOk && catOk){
+    fb.className = "calc-fb fb-ok";
+    fb.textContent = "✓ Correct!";
+  } else if(!numOk && catOk){
+    fb.className = "calc-fb fb-bad";
+    fb.textContent = "✗ Classification is right, but the number or sign is off.";
+  } else if(numOk && !catOk){
+    fb.className = "calc-fb fb-bad";
+    fb.textContent = "✗ Number is right, but check your good classification.";
+  } else {
+    fb.className = "calc-fb fb-bad";
+    fb.textContent = "✗ Number is off — recheck your working, sign, and classification.";
+  }
+}
+
+function checkTable(tblId){
+  const tbl = document.getElementById(tblId);
+  if(!tbl) return;
+  tbl.querySelectorAll("select[data-ans]").forEach(sel => {
+    const ok = sel.value === sel.dataset.ans;
+    sel.classList.toggle("cell-ok", ok);
+    sel.classList.toggle("cell-bad", !ok);
+  });
+}
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 6500);
+}
+
+function saveToHTML(){
+  const clone = document.documentElement.cloneNode(true);
+
+  clone.querySelectorAll(".chips").forEach(el => el.innerHTML = "");
+  clone.querySelectorAll(".calc-fb").forEach(el => el.textContent = "");
+  clone.querySelectorAll(".cell-ok, .cell-bad").forEach(el => el.classList.remove("cell-ok", "cell-bad"));
+  clone.querySelectorAll(".userlayer").forEach(el => el.innerHTML = "");
+  clone.querySelectorAll(".conf-wrap").forEach(el => el.innerHTML = "Confidence:");
+
+  clone.querySelectorAll("textarea[data-id]").forEach(el => {
+    const live = document.querySelector(`textarea[data-id="${el.dataset.id}"]`);
+    if(live) el.textContent = live.value;
+  });
+  clone.querySelectorAll("input[data-id]").forEach(el => {
+    const live = document.querySelector(`input[data-id="${el.dataset.id}"]`);
+    if(live){
+      if(el.type === "checkbox"){
+        if(live.checked) el.setAttribute("checked", "checked");
+        else el.removeAttribute("checked");
+      } else {
+        el.setAttribute("value", live.value);
+      }
+    }
+  });
+  clone.querySelectorAll("select[data-id]").forEach(el => {
+    const live = document.querySelector(`select[data-id="${el.dataset.id}"]`);
+    if(live){
+      el.querySelectorAll("option").forEach(opt => {
+        if(opt.value === live.value) opt.setAttribute("selected", "selected");
+        else opt.removeAttribute("selected");
+      });
+    }
+  });
+
+  const stateObj = {};
+  try{
+    Object.keys(localStorage).forEach(k => {
+      if(k.startsWith(PREFIX)) stateObj[k.slice(PREFIX.length)] = localStorage.getItem(k);
+    });
+  }catch(e){}
+  const dStates = window.__diagState();
+  Object.keys(dStates).forEach(k => stateObj[k] = dStates[k]);
+
+  const jsonSafe = JSON.stringify(stateObj).replace(/<\//g, "<\\/");
+  const scriptTag = clone.querySelector('script[id="4 - demand elasticity short-saved-state"]');
+  if(scriptTag) scriptTag.textContent = jsonSafe;
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const filename = `4 - demand elasticity short-student-answers-${stamp}.html`;
+
+  const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+
+  showToast(`Saved "${filename}". Open that file to keep editing, or send/Print it to submit.`);
+}
+
+function exportTXT(){
+  const lines = ["IB ECONOMICS — DEMAND ELASTICITY WORKSHEETS (STUDENT SUBMISSION)", "=================================================================="];
+  const name = store.get("meta-name", "") || store.get("meta-name2", "");
+  const cls = store.get("meta-class", "") || store.get("meta-class2", "");
+  const dt = store.get("meta-date", "") || store.get("meta-date2", "");
+  lines.push(`Name: ${name} | Class: ${cls} | Date: ${dt}`, "");
+
+  document.querySelectorAll("[data-task]").forEach((box, idx) => {
+    const tid = box.dataset.task;
+    const title = box.querySelector(".scenario") ? box.querySelector(".scenario").textContent.trim() : tid;
+    lines.push(`--- Task ${idx + 1} (${tid}) ---`);
+    lines.push(title);
+    box.querySelectorAll("textarea[data-id], input[data-id], select[data-id]").forEach(f => {
+      lines.push(`  [${f.dataset.id}]: ${f.value || "(blank)"}`);
+    });
+    if(tid === "w5d1"){
+      lines.push(`  [diagram-state]: ${store.get("diag-w5d1", "(none)")}`);
+    }
+    lines.push("");
+  });
+
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "4 - demand elasticity short-student-export.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function resetAll(){
+  if(!confirm("Clear all typed answers, selections, confidence ratings, and diagrams on this worksheet?")) return;
+  store.clearAll();
+  const tag = document.getElementById("4 - demand elasticity short-saved-state");
+  if(tag) tag.textContent = "";
+  document.querySelectorAll("[data-id]").forEach(el => {
+    if(el.type === "checkbox") el.checked = false;
+    else el.value = "";
+    el.classList.remove("cell-ok", "cell-bad");
+  });
+  document.querySelectorAll(".chips").forEach(el => el.innerHTML = "");
+  document.querySelectorAll(".calc-fb").forEach(el => el.textContent = "");
+  document.querySelectorAll(".conf-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".diagwrap").forEach(el => {
+    const id = el.dataset.diagId;
+    window.__diagSetState(id, { curves: [], arrows: [], texts: [], undo: [] });
+    window.initDiagram(id);
+  });
+  updateProgress();
+}
+
+loadEmbeddedState();
+loadDiagrams();
+bindFields();
+updateProgress();
+</script>
+<script id="4 - demand elasticity short-saved-state" type="application/json"></script>
+</body>
+</html>
